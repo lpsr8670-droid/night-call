@@ -1,6 +1,6 @@
 const API = "https://night-call.nag1batorpom.workers.dev";
 const TOKEN_KEY = "nightbell_token";
-const TIMEOUT_MS = 8000;
+const TIMEOUT_MS = 15000;
 
 const $ = (id) => document.getElementById(id);
 let token = localStorage.getItem(TOKEN_KEY) || "";
@@ -34,7 +34,7 @@ async function api(path, opts = {}) {
       return res;
     } catch (e) {
       lastErr = e;
-      if (i < tries - 1) await new Promise((r) => setTimeout(r, 700));
+      if (i < tries - 1) await new Promise((r) => setTimeout(r, 500));
     }
   }
   throw lastErr;
@@ -99,18 +99,25 @@ function render(state) {
   }
 }
 
+let failStreak = 0;
+
 async function refresh(manual) {
   if (polling || !token) return;
   polling = true;
   const seq = ++loadSeq;
   if (manual) setStatus("connecting", "正在连接");
   try {
-    const { status, data } = await api("/api/state", { tries: 1, timeout: 5000 });
-    if (status === 200 && seq === loadSeq) render(data);
+    const { status, data } = await api("/api/state", { tries: 2, timeout: 7000 });
+    if (seq !== loadSeq) return;
+    failStreak = 0;
+    render(data);
   } catch (e) {
     if (seq !== loadSeq || !token) return;
-    setStatus("connecting", "无法连接");
-    $("connWarn").hidden = false;
+    failStreak++;
+    if (failStreak >= 2) {
+      setStatus("connecting", "无法连接");
+      $("connWarn").hidden = false;
+    }
   } finally {
     polling = false;
   }
@@ -139,8 +146,8 @@ async function sendAlarm(type) {
     const { status, data } = await api("/api/panic", {
       method: "POST",
       body: JSON.stringify({ type }),
-      tries: 1,
-      timeout: 8000,
+      tries: 3,
+      timeout: 12000,
     });
     if (status === 200 && data && data.alarm) render(data);
     else $("connWarn").hidden = false;
@@ -181,8 +188,8 @@ $("loginForm").addEventListener("submit", async (e) => {
     const { status, data } = await api("/api/login", {
       method: "POST",
       body: JSON.stringify({ password: pw }),
-      tries: 1,
-      timeout: 12000,
+      tries: 2,
+      timeout: 15000,
     });
     if (status === 200 && data.token) {
       token = data.token;
