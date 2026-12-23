@@ -105,7 +105,7 @@ async function refresh(manual) {
   const seq = ++loadSeq;
   if (manual) setStatus("connecting", "正在连接");
   try {
-    const { status, data } = await api("/api/state", { tries: 1, timeout: 6000 });
+    const { status, data } = await api("/api/state", { tries: 1, timeout: 5000 });
     if (status === 200 && seq === loadSeq) render(data);
   } catch (e) {
     if (seq !== loadSeq || !token) return;
@@ -139,7 +139,8 @@ async function sendAlarm(type) {
     const { status, data } = await api("/api/panic", {
       method: "POST",
       body: JSON.stringify({ type }),
-      timeout: 10000,
+      tries: 1,
+      timeout: 8000,
     });
     if (status === 200 && data && data.alarm) render(data);
     else $("connWarn").hidden = false;
