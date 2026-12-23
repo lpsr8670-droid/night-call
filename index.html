@@ -45,8 +45,15 @@
       </div>
     </div>
 
-    <div id="activeCard" class="panel alert" hidden>
-      <p id="activeText"></p>
+    <div id="activeCard" class="panel scene" hidden>
+      <div id="sceneArt" class="scene-art"></div>
+      <h2 id="sceneTitle" class="scene-title"></h2>
+      <p id="sceneText" class="scene-text"></p>
+      <div id="sceneTimer" class="scene-timer"></div>
+      <div id="sceneActions" class="scene-actions" hidden>
+        <button id="snoozeBtn" class="btn secondary">再等 5 分钟</button>
+        <button id="cancelBtn" class="text-btn danger-link">取消这次呼叫</button>
+      </div>
     </div>
 
     <div class="panel actions-panel">
@@ -54,12 +61,109 @@
         <span class="danger-main">紧急呼救</span>
         <span class="danger-sub">按下后，他的手机会立刻响铃叫醒他</span>
       </button>
-      <button id="alarmBtn" class="btn secondary">打开闹钟</button>
+      <div class="action-grid">
+        <button class="action" data-type="call"><span class="emoji">📞</span><span>给他打电话</span></button>
+        <button class="action" data-type="alarm"><span class="emoji">⏰</span><span>打开闹钟</span></button>
+        <button class="action" data-type="rooster"><span class="emoji">🐓</span><span>公鸡叫醒</span></button>
+        <button class="action" data-type="tickle"><span class="emoji">🪶</span><span>挠痒痒</span></button>
+        <button class="action" data-type="poke"><span class="emoji">👉</span><span>戳一戳</span></button>
+        <button class="action" data-type="sleep"><span class="emoji">😴</span><span>催眠曲</span></button>
+      </div>
       <p id="panicHint" class="hint">如遇危险或夜间不适，请按上方红色按钮。</p>
     </div>
 
-    <p class="foot">手机未连接时，呼救会在重新连接后自动送达。</p>
+    <div class="panel react-panel">
+      <h3 class="panel-title">给他发信号</h3>
+      <div class="emoji-row">
+        <button class="emoji-btn" data-emoji="❤️">❤️</button>
+        <button class="emoji-btn" data-emoji="🥺">🥺</button>
+        <button class="emoji-btn" data-emoji="😡">😡</button>
+        <button class="emoji-btn" data-emoji="😘">😘</button>
+        <button class="emoji-btn" data-emoji="😭">😭</button>
+        <button class="emoji-btn" data-emoji="🤗">🤗</button>
+        <button class="emoji-btn" data-emoji="🐶">🐶</button>
+        <button class="emoji-btn" data-emoji="🍗">🍗</button>
+      </div>
+      <div class="phrase-row">
+        <button class="chip" data-text="你睡了吗？">你睡了吗？</button>
+        <button class="chip" data-text="我害怕">我害怕</button>
+        <button class="chip" data-text="快起来！">快起来！</button>
+        <button class="chip" data-text="我想你了">我想你了</button>
+        <button class="chip" data-text="抱抱我">抱抱我</button>
+        <button class="chip" data-text="晚安">晚安</button>
+      </div>
+      <div id="reactionList" class="reaction-list"></div>
+    </div>
+
+    <div class="panel">
+      <h3 class="panel-title">定时叫他</h3>
+      <form id="schedForm" class="sched-form" autocomplete="off">
+        <div class="sched-row">
+          <input id="schedTime" type="time" value="07:00" required>
+          <select id="schedType">
+            <option value="alarm">⏰ 闹钟</option>
+            <option value="call">📞 电话</option>
+            <option value="rooster">🐓 公鸡</option>
+            <option value="tickle">🪶 挠痒痒</option>
+            <option value="poke">👉 戳一戳</option>
+            <option value="panic">🚨 紧急呼救</option>
+          </select>
+        </div>
+        <div class="days-row" id="daysRow">
+          <label class="day"><input type="checkbox" value="1" checked><span>一</span></label>
+          <label class="day"><input type="checkbox" value="2" checked><span>二</span></label>
+          <label class="day"><input type="checkbox" value="3" checked><span>三</span></label>
+          <label class="day"><input type="checkbox" value="4" checked><span>四</span></label>
+          <label class="day"><input type="checkbox" value="5" checked><span>五</span></label>
+          <label class="day"><input type="checkbox" value="6"><span>六</span></label>
+          <label class="day"><input type="checkbox" value="0"><span>日</span></label>
+        </div>
+        <div class="sched-row">
+          <input id="schedLabel" type="text" maxlength="40" placeholder="备注（可选）">
+          <button class="btn secondary mini" type="submit">添加</button>
+        </div>
+        <p class="hint tiny">按中国时间（北京时间）触发。</p>
+      </form>
+      <div id="schedList" class="list"></div>
+    </div>
+
+    <div class="panel">
+      <h3 class="panel-title">睡前守护</h3>
+      <label class="switch-row">
+        <span>开启睡前守护</span>
+        <input id="bedEnabled" type="checkbox" class="switch">
+      </label>
+      <div class="sched-row">
+        <label class="time-field">睡觉 <input id="bedSleep" type="time" value="23:00"></label>
+        <label class="time-field">起床 <input id="bedWake" type="time" value="07:00"></label>
+      </div>
+      <p class="hint tiny">如果起床时间前没有打卡「我很好」，他的手机会响铃。</p>
+      <button id="bedSave" class="btn secondary mini" type="button">保存设置</button>
+      <button id="bedCheckin" class="btn primary mini" type="button">我很好 ✓</button>
+      <p id="bedStatus" class="meta"></p>
+    </div>
+
+    <div class="panel">
+      <h3 class="panel-title">统计</h3>
+      <div class="stats-grid">
+        <div class="stat"><b id="stTotal">0</b><span>总呼叫</span></div>
+        <div class="stat"><b id="stPanic">0</b><span>紧急呼救</span></div>
+        <div class="stat"><b id="stAvg">—</b><span>平均响应</span></div>
+        <div class="stat"><b id="stBest">—</b><span>最快响应</span></div>
+        <div class="stat"><b id="stToday">0</b><span>今日</span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 class="panel-title">历史记录</h3>
+      <div id="historyList" class="list"></div>
+    </div>
+
+    <p class="foot">手机未连接时，呼叫会在重新连接后自动送达。</p>
   </section>
+
+  <div id="floatLayer" class="float-layer" aria-hidden="true"></div>
+  <div id="toast" class="toast" hidden></div>
 </main>
 <script src="app.js"></script>
 </body>
