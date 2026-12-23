@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1220">
+<title>夜间守护</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <section id="loginView" class="card login" hidden>
+    <h1>夜间守护</h1>
+    <p class="hint">请输入密码</p>
+    <form id="loginForm" autocomplete="off">
+      <input id="password" type="password" inputmode="text" placeholder="密码" autocomplete="current-password" required>
+      <button type="submit" class="btn primary">进入</button>
+    </form>
+    <p id="loginErr" class="err" hidden>密码错误，请再试一次</p>
+  </section>
+
+  <section id="mainView" hidden>
+    <header class="top">
+      <h1>夜间守护</h1>
+      <button id="logoutBtn" class="link">退出登录</button>
+    </header>
+
+    <div class="card status">
+      <div class="row">
+        <span class="label">他的手机</span>
+        <span id="statusPill" class="pill off"><i></i><b id="statusText">连接中…</b></span>
+      </div>
+      <p id="lastSeen" class="sub">最后在线：—</p>
+    </div>
+
+    <div class="card actions">
+      <button id="panicBtn" class="btn panic">紧急呼救</button>
+      <button id="alarmBtn" class="btn ghost">打开闹钟</button>
+      <p id="panicHint" class="hint">按下后，他的手机会立刻响铃叫醒他。</p>
+    </div>
+
+    <div id="activeCard" class="card active" hidden>
+      <p id="activeText"></p>
+    </div>
+
+    <p class="foot">手机未连接时，呼救会在重新连接后送达。</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
