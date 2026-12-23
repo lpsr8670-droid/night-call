@@ -199,9 +199,9 @@ input:focus, select:focus { border-color: #3a4d72; }
 .action.sent { border-color: var(--green-line); background: var(--green-bg); }
 
 /* reactions */
-.emoji-row { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+.emoji-row { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
 .emoji-btn {
-  aspect-ratio: 1; font-size: 20px; line-height: 1; border-radius: 11px;
+  width: 100%; min-width: 0; padding: 0; aspect-ratio: 1; font-size: 19px; line-height: 1; border-radius: 11px;
   background: #172033; border: 1px solid var(--line); cursor: pointer;
   transition: transform .08s, background .15s;
 }
